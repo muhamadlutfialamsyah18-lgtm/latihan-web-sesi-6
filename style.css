@@ -1,0 +1,78 @@
+*,
+html
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: black;
+}
+
+.dark {
+    background-color: black;
+    color: white;
+}
+
+.jomblo {
+    background-color: aquamarine;
+    color: white;
+}
+
+.butterfly {
+    background-color: gray;
+    color: white;
+}
+
+.gagah {
+    background-color: blue;
+    color: white;
+}
+
+.berani {
+    background-color: red;
+    color: white;
+}
+
+#info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 10px;
+    font-size: 15px;
+}
+
+nav {
+    position:fixed;
+    bottom: 0;
+    background-color: black;
+    width: 100%;
+    padding: 10px;
+}
+
+nav a {
+    text-decoration: none;
+    padding: 10px;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+nav a:hover {
+    background-color: aqua;
+    transition: background-color .5s ease-in-out;
+    cursor: pointer;
+    border-radius: 5px;
+}
+

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUGAS SESI-6</title>
+    <link href="style.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="container">
+        <nav>
+            <a id="home" onclick="balikLagi()">HOME</a>
+            <a onclick="darkMode()" id="modeHitam">DARK MODE</a>
+            <a onclick="darkMode()" id="modePutih">LIGHT MODE</a>
+            <a onclick="jombloMode()" id="modePutih2">LIGHT MODE</a>
+            <a onclick="jombloMode()" id="modeJomblo">JOMBLO MODE</a>
+            <a onclick="butterflyMode()" id="modePutih3">LIGHT MODE</a>
+            <a onclick="butterflyMode()" id="modeButterfly">BUTTERFLY MODE</a>
+            <a onclick="gagahMode()" id="modePutih4">LIGHT MODE</a>
+            <a onclick="gagahMode()" id="modeGagah">GAGAH MODE</a>
+            <a onclick="beraniMode()" id="modePutih5">LIGHT MODE</a>
+            <a onclick="beraniMode()" id="modeBerani">BERANI MODE</a>
+        </nav>
+        <h1>SMAN 1 PARAKANSALAK</h1>
+        <p id="info"></p>
+    </div>
+    <script>
+        let body = document.body;
+        let modeHitam = document.getElementById('modeHitam');
+        let modePutih = document.getElementById('modePutih');
+        let modePutih2 = document.getElementById('modePutih2');
+        let modeJomblo = document.getElementById('modeJomblo');
+        let modeButterfly = document.getElementById('modeButterfly');
+        let modePutih3 = document.getElementById('modePutih3');
+        let modeGagah = document.getElementById('modeGagah');
+        let modePutih4 = document.getElementById('modePutih4');
+        let modeBerani = document.getElementById('modeBerani');
+        let modePutih5 = document.getElementById('modePutih5');
+        let home = document.getElementById('home');
+        let info = document.getElementById('info');
+
+        let sudahHabis = false;
+
+
+        modeHitam.style.display = 'none';
+        modePutih2.style.display = 'none';
+        modePutih3.style.display = 'none';
+        modePutih4.style.display = 'none';
+        modePutih5.style.display = 'none';
+
+        const Limit = 10;
+        let counter = 0;
+        let remainingLeft;
+
+        function darkMode() {
+            if(sudahHabis == true){
+                return;
+            }
+            counter += 1
+            remainingLeft = Limit - counter;
+
+            info.textContent = `PINDAH MODE ANDA ${counter}x TERSISA ${remainingLeft}`
+
+            body.classList.toggle("dark");
+            if (body.classList.contains('dark')){
+                modeHitam.style.display = '';
+                modePutih.style.display = 'none';
+            } 
+            else {
+                modeHitam.style.display = 'none';
+                modePutih.style.display = '';
+            }
+
+             cekHabis(remainingLeft);   
+        }
+
+        function jombloMode() {
+            if (sudahHabis == true){
+                return;
+            }
+            counter += 1
+            remainingLeft = Limit - counter;
+
+            info.textContent = `PINDAH MODE ANDA ${counter}x TERSISA ${remainingLeft}`
+
+            body.classList.toggle("jomblo")
+
+            if (body.classList.contains('jomblo')){
+                modeJomblo.style.display = '';
+                modePutih2.style.display = 'none';
+            } 
+            else {
+                modeJomblo.style.display = 'none';
+                modePutih2.style.display = '';
+            }
+            cekHabis(remainingLeft);
+        }
+
+        function butterflyMode(){ 
+            if (sudahHabis == true) {
+                return;
+            }
+            counter += 1
+            remainingLeft = Limit - counter;
+
+            info.textContent = `PINDAH MODE ANDA ${counter}x TERSISA ${remainingLeft}`
+
+            body.classList.toggle("butterfly")
+
+            if (body.classList.contains('butterfly')){
+                modeButterfly.style.display = '';
+                modePutih3.style.display = 'none';
+            }
+            else {
+                modeButterfly.style.display = 'none';
+                modePutih3.style.display = '';
+            } 
+            cekHabis(remainingLeft);
+        }
+
+        function gagahMode(){ 
+            if(sudahHabis == true){
+                return;
+            }
+
+            counter += 1
+            remainingLeft = Limit - counter;
+
+            info.textContent = `PINDAH MODE ANDA ${counter}x TERSISA ${remainingLeft}`
+
+            body.classList.toggle("gagah")
+
+            if (body.classList.contains('gagah')){
+                modeGagah.style.display = '';
+                modePutih4.style.display = 'none';
+            }
+            else {
+                modeGagah.style.display = 'none';
+                modePutih4.style.display = '';
+            }
+            cekHabis(remainingLeft);
+        }
+
+        function beraniMode() {
+            if (sudahHabis == true) {
+                return;
+            }
+
+            counter += 1
+            remainingLeft = Limit - counter;
+
+            body.classList.toggle("berani")
+
+            if(body.classList.contains('berani')) {
+                modeBerani.style.display = '';
+                modePutih5.style.display = 'none';
+            }
+            else {
+                modeBerani.style.display = 'none';
+                modePutih5.style.display = '';
+            }
+            cekHabis(remainingLeft);
+        }
+
+        function cekHabis(remainingLeft) {
+            if (remainingLeft == 0 && sudahHabis == false) {
+                sudahHabis = true;
+                modeHitam.style.display = 'none';
+                modePutih.style.display = 'none';
+                modeJomblo.style.display = 'none';
+                modeButterfly.style.display = 'none';
+                modeGagah.style.display = 'none';
+                modeBerani.style.display = 'none';
+                modePutih2.style.display = 'none';
+                modePutih3.style.display = 'none';
+                modePutih4.style.display = 'none';
+                modePutih5.style.display = 'none';
+                home.textContent = 'RESTART';
+                alert('KESEMPATAN PINDAH MODE ANDA HABIS');
+            }
+        }
+
+
+        function balikLagi() {
+            location.reload()
+        }
+    </script>
+</body>
+
+</html>
